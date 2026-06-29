@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Ashvin Solanki</title>
+<meta name="description" content="Selected work and app showcase by Ashvin Solanki, Full Stack Web Developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F4F0;
+    --surface:#FFFFFF;
+    --ink:#15213A;
+    --ink-soft:#535C70;
+    --ink-faint:#8A90A0;
+    --line:#DEDCD0;
+    --amber:#E8A33D;
+    --amber-dark:#C07E1E;
+    --green:#3FA66E;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* NAV (shared) */
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(244,244,240,0.92); backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; row-gap:10px;}
+  @media (max-width:480px){ .status-chip{display:none;} }
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:1.05rem; text-decoration:none;}
+  .logo-mark{width:34px; height:34px; border-radius:8px; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:0.8rem; font-weight:600; letter-spacing:-0.5px;}
+  nav.links{display:flex; align-items:center; gap:26px; font-size:0.92rem;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); font-weight:500;}
+  nav.links a.active{color:var(--ink);}
+  nav.links a:hover{color:var(--ink);}
+  .status-chip{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:0.76rem; color:var(--ink-soft); padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); white-space:nowrap;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(63,166,110,0.18); flex-shrink:0;}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--body); font-weight:600; font-size:0.88rem; padding:10px 18px; border-radius:8px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease;}
+  .btn-amber{background:var(--amber); color:#1A1306;}
+  .btn-amber:hover{background:var(--amber-dark); transform:translateY(-1px);}
+  .btn-outline{border-color:var(--ink); color:var(--ink); background:transparent;}
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+  .btn-outline.small, .btn-amber.small{padding:8px 14px; font-size:0.82rem;}
+  .btn:focus-visible, a:focus-visible, .filter-tag:focus-visible{outline:2px solid var(--amber-dark); outline-offset:3px;}
+  @media (max-width:760px){ nav.links{display:none;} }
+
+  /* HEADER */
+  .page-head{padding:60px 0 36px; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); letter-spacing:0.04em; margin-bottom:16px;}
+  h1{font-family:var(--display); font-weight:700; font-size:clamp(2.1rem,4.5vw,3.2rem); line-height:1.06; margin:0 0 14px; letter-spacing:-0.01em;}
+  .lede{color:var(--ink-soft); max-width:560px; font-size:1.02rem; margin:0 0 30px;}
+
+  .editme{
+    border:1px dashed var(--amber-dark); background:rgba(232,163,61,0.08); border-radius:10px;
+    padding:14px 18px; font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); max-width:680px; margin-bottom:8px;
+  }
+  .editme b{color:var(--ink);}
+
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px;}
+  .filter-tag{
+    font-family:var(--mono); font-size:0.78rem; padding:7px 14px; border-radius:999px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer; transition:all .15s ease;
+  }
+  .filter-tag.is-active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .filter-tag:hover{border-color:var(--ink);}
+
+  /* SECTIONS */
+  section{padding:56px 0; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:34px; flex-wrap:wrap;}
+  .sec-tag{font-family:var(--mono); font-size:1.20rem; color:var(--amber-dark); letter-spacing:0.05em; margin-bottom:8px; display:block;}
+  .sec-title{font-family:var(--display); font-weight:700; font-size:clamp(1.5rem,3vw,2rem); margin:0;}
+
+  /* PROJECT GRID */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition:transform .18s ease, box-shadow .18s ease;}
+  .proj-card:hover{transform:translateY(-3px); box-shadow:0 16px 30px -18px rgba(21,33,58,0.28);}
+  .proj-thumb{
+    aspect-ratio:16/9; background:
+      repeating-linear-gradient(135deg, #ECEAE0 0 12px, #F2F0E6 12px 24px);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-faint);
+    font-family:var(--mono); font-size:0.72rem; border-bottom:1px solid var(--line); text-align:center; padding:12px;
+  }
+  .proj-body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .proj-status{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:0.7rem; color:var(--green);}
+  .proj-status .dot{background:var(--green);}
+  .proj-body h3{font-family:var(--display); font-size:1.12rem; margin:0;}
+  .proj-body .org{font-family:var(--mono); font-size:0.74rem; color:var(--ink-faint); margin:-4px 0 0;}
+  .proj-body p.desc{color:var(--ink-soft); font-size:0.92rem; margin:0; flex:1;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .chip{font-family:var(--mono); font-size:0.7rem; background:var(--paper); border:1px solid var(--line); padding:4px 9px; border-radius:6px; color:var(--ink-soft);}
+  .proj-links{display:flex; gap:10px; margin-top:8px;}
+
+  /* APP SHOWCASE */
+  .app-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:880px){ .app-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .app-grid{grid-template-columns:1fr; max-width:260px; margin:0 auto;} }
+  .phone{
+    border:10px solid var(--ink); border-radius:34px; aspect-ratio:9/18.5; background:var(--surface);
+    position:relative; overflow:hidden; box-shadow:0 18px 30px -16px rgba(21,33,58,0.3);
+  }
+  .phone::before{content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%); width:46%; height:18px; background:var(--ink); border-radius:0 0 12px 12px; z-index:2;}
+  .phone-inner{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    background:repeating-linear-gradient(135deg, #ECEAE0 0 10px, #F2F0E6 10px 20px); padding:30px 16px 16px;
+  }
+  .phone-inner span{font-family:var(--mono); font-size:0.68rem; color:var(--ink-faint); line-height:1.5;}
+  .app-cap{text-align:center; margin-top:12px; font-family:var(--body); font-size:0.86rem; color:var(--ink-soft); font-weight:600;}
+
+  /* FOOTER (shared) */
+  footer{background:var(--ink); color:var(--paper); padding:64px 0 36px;}
+  footer .sec-tag{color:var(--amber);}
+  footer h2{font-family:var(--display); font-weight:700; font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0 0 22px; max-width:600px;}
+  .foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; padding-top:28px; margin-top:30px; border-top:1px solid rgba(244,244,240,0.14); font-family:var(--mono); font-size:0.76rem; color:#9aa3bb;}
+  .foot-bottom a{text-decoration:underline; text-underline-offset:3px; color:#c7cce0;}
+  .spacing{margin-bottom: 45px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">AS</span> Ashvin Solanki</a>
+    <nav class="links">
+      <a href="index.html">Resume</a>
+      <a href="#work" class="active">Work</a>
+      <a href="#apps">Apps</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="status-chip"><span class="dot"></span>Available for hire</span>
+      <a href="index.html#contact" class="btn btn-amber">Hire me</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-head wrap spacing">
+  <div class="eyebrow">PORTFOLIO <span style="color:var(--line);">/</span> SELECTED WORK &amp; APP SHOWCASE</div>
+  <h1>Things I've shipped to production.</h1>
+  <p class="lede">A sample of the platforms, portals and products built across 10+ years in Laravel, WordPress, CodeIgniter and Core PHP.</p>
+
+  <div class="filters" id="filters">
+    <button class="filter-tag is-active" data-f="all">All</button>
+    <button class="filter-tag" data-f="laravel">Laravel</button>
+    <button class="filter-tag" data-f="wordpress">WordPress</button>
+    <button class="filter-tag" data-f="codeigniter">CodeIgniter</button>
+    <button class="filter-tag" data-f="saas">SaaS</button>
+  </div>
+</div>
+
+<section id="work" class="wrap spacing">
+  <div class="sec-head">
+    <div>
+      <span class="sec-tag">// 01 — PROJECTS</span>
+      <h2 class="sec-title">Selected work</h2>
+    </div>
+  </div>
+
+  <div class="proj-grid" id="projGrid">
+
+    <div class="proj-card" data-tags="laravel">
+      <div class="proj-thumb"><img src="projects/BBB.png"></div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>Bigger Bolder Baking</h3>
+        <p class="desc">Built a custom WordPress recipe platform with advanced recipe management, custom plugins, SEO optimization, category filtering, and responsive design, enabling efficient content publishing and enhanced user engagement.</p>
+        <div class="proj-tags"><span class="chip">USA Client</span><span class="chip">Wordpress</span><span class="chip">Custom Theme</span><span class="chip">Custom Plugin</span><span class="chip">SEO</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="https://www.biggerbolderbaking.com/" target="_blank" rel="noopener">Live preview ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-tags="laravel saas">
+      <div class="proj-thumb"><img src="projects/SSG.png"></div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>Stepping Stones Group</h3>
+        <p class="desc">Built a custom WordPress platform for a leading U.S. healthcare and educational services organization, featuring custom theme development, plugin customization, SEO improvements, and performance optimization for enhanced user engagement and scalability.</p>
+        <div class="proj-tags"><span class="chip">USA Client</span><span class="chip">Wordpress</span><span class="chip">Custom Theme</span><span class="chip">Custom Plugin</span><span class="chip">Speed Optimization</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="https://thesteppingstonesgroup.com/" target="_blank" rel="noopener">Live preview ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-tags="laravel saas">
+      <div class="proj-thumb"><img src="projects/685.png"></div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>Project 658</h3>
+        <p class="desc">Built a custom WordPress website for a U.S.-based non-profit organization supporting immigrant and refugee families, featuring custom theme development, plugin customization, SEO enhancements, and performance optimization.</p>
+        <div class="proj-tags"><span class="chip">USA Client</span><span class="chip">Wordpress</span><span class="chip">Custom Theme</span><span class="chip">Custom Plugin</span><span class="chip">Speed Optimization</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="https://project658.com/" target="_blank" rel="noopener">Live preview ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-tags="wordpress codeigniter">
+      <div class="proj-thumb">📸 Add project screenshot here<br>(1600×900 recommended)</div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>Business CMS Suite (15+ sites)</h3>
+        <p class="org">Aastha Solutions — Digital Agency</p>
+        <p class="desc">Developed and maintained 15+ dynamic, responsive business websites, improving page load speeds by 30% through caching and asset optimization.</p>
+        <div class="proj-tags"><span class="chip">WordPress</span><span class="chip">CodeIgniter</span><span class="chip">Core PHP</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Live preview ↗</a>
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-tags="laravel codeigniter">
+      <div class="proj-thumb">📸 Add project screenshot here<br>(1600×900 recommended)</div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>High-Traffic Product Application</h3>
+        <p class="org">GRG India Pvt. Ltd.</p>
+        <p class="desc">Architecting and maintaining a complex, high-traffic Laravel and CodeIgniter application, with enforced code review standards across the team.</p>
+        <div class="proj-tags"><span class="chip">Laravel</span><span class="chip">CodeIgniter</span><span class="chip">Code Review</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Live preview ↗</a>
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-tags="wordpress">
+      <div class="proj-thumb">📸 Add project screenshot here<br>(1600×900 recommended)</div>
+      <div class="proj-body">
+        <span class="proj-status"><span class="dot"></span>LIVE IN PRODUCTION</span>
+        <h3>Client Portal &amp; CMS Suite</h3>
+        <p class="org">PHX Solution — IT Services</p>
+        <p class="desc">Delivered production-ready WordPress and Laravel projects for small and medium businesses, the foundation of a decade-long full stack career.</p>
+        <div class="proj-tags"><span class="chip">WordPress</span><span class="chip">Laravel</span><span class="chip">PHP</span></div>
+        <div class="proj-links">
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Live preview ↗</a>
+          <a class="btn btn-outline small" href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- <section id="apps" class="wrap" style="border-bottom:none;">
+  <div class="sec-head">
+    <div>
+      <span class="sec-tag">// 02 — APP SHOWCASE</span>
+      <h2 class="sec-title">Mobile &amp; app screens</h2>
+    </div>
+  </div>
+
+  <div class="editme">
+    📝 <b>Edit me —</b> drop in real screenshots of any mobile-responsive web apps or native apps you've shipped. Replace the placeholder text inside each phone frame with an &lt;img&gt; tag.
+  </div>
+
+  <div class="app-grid" style="margin-top:30px;">
+    <div>
+      <div class="phone"><div class="phone-inner"><span>📱 Add app screenshot here<br>(1080×2340 recommended)</span></div></div>
+      <p class="app-cap">App name — one-line description</p>
+    </div>
+    <div>
+      <div class="phone"><div class="phone-inner"><span>📱 Add app screenshot here<br>(1080×2340 recommended)</span></div></div>
+      <p class="app-cap">App name — one-line description</p>
+    </div>
+    <div>
+      <div class="phone"><div class="phone-inner"><span>📱 Add app screenshot here<br>(1080×2340 recommended)</span></div></div>
+      <p class="app-cap">App name — one-line description</p>
+    </div>
+  </div>
+</section> -->
+
+<footer>
+  <div class="wrap">
+    <span class="sec-tag">// LET'S BUILD</span>
+    <h2>Like what you see? My full experience and contact details are one click away.</h2>
+    <a class="btn btn-amber" href="index.html#contact">Back to resume &amp; contact →</a>
+    <div class="foot-bottom">
+      <span>© 2026 Ashvin Solanki · Full Stack Web Developer</span>
+      <span><a href="index.html">Back to home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btns = document.querySelectorAll('.filter-tag');
+    var cards = document.querySelectorAll('.proj-card');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var f = btn.getAttribute('data-f');
+        cards.forEach(function(card){
+          var tags = card.getAttribute('data-tags');
+          card.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
